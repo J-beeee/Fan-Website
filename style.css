@@ -1,0 +1,221 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: rgba(180, 81, 81, 0.2);
+  overflow: hidden;
+}
+/* --------- Z-Index - Posiiton -------  */
+.content-wrap{ z-index: 3; position: absolute;}
+.frame{ z-index: 2; position: absolute;}
+.close_button{ z-index: 3; position: absolute;}
+/* --------- Stage -------  */
+.stage {
+  position: relative;
+  width: min(1200px, 92vw);
+  height: min(800px, 90vh);
+
+}
+/* --------- Positionen Fenster ------- */
+.window { 
+  position: absolute;
+  box-shadow: 20px 20px 12px 4px rgba(0, 0, 0, 0.4);
+  background-color: aliceblue;
+}
+
+.window-1 { left: 5%; top: 5%; width: 35%; height: 35%;}
+.window-2 { left: 5%; top: 55%; width: 40%; height: 45%;}
+.window-3 { left: 65%; top: 15%; width: 32%; height: 70%;} 
+/* --------- Rahmen Einstellung ------- */
+.frame {
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame::before {
+  content:"";
+  position: absolute;
+  inset: 0;
+  border: 64px solid transparent;
+  border-image-source: url(assets/border.png);
+  border-image-slice: 170; /* hier ist ein bug, fenster weißer strich */
+}
+.img {
+  position: absolute;
+  width: 90px;
+  height: 64px;
+  inset: 3px 0px 0px 100px;
+}
+/* --------- close button --------- */
+
+.close_button {
+  pointer-events: auto;    
+  top: 22px;
+  right: 22px;
+  transform: translate(35%, -35%) ;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  padding: 0;
+  background: url("assets/button.png") center/contain no-repeat;
+  cursor: pointer;
+}
+
+
+/* --------- content wrap --------- */
+.content-wrap {
+  inset: 60px 40px 30px 30px;
+  overflow: auto;
+  padding-right: 0px;
+  margin-right: -31px;
+  box-sizing: border-box;
+}
+
+/* --------- Youtube Window --------- */
+.window-2 .content-wrap {
+  overflow: hidden;
+  inset: 64px 71px 19px 17px;
+  background-color: black
+}
+.window-2 iframe {
+  width: 100%;
+  height: 100%;
+
+}
+/* --------- closed --------- */
+.window-1.is-closed {
+  display: none;
+}
+.window-2.is-closed {
+  display: none;
+}
+.window-3.is-closed {
+  display: none;
+}
+.button_w1.is-active,
+.button_w2.is-active,
+.button_w3.is-active{
+  z-index: 999;
+}
+
+/* --------- floaty --------- */
+.window-1 {animation: floatY 4s ease-in-out infinite;}
+.window-2 {animation: floatY 5s ease-in-out infinite;}
+.window-3 {animation: floatY 6s ease-in-out infinite;}
+.mila {animation: floatY 5s ease-in-out infinite;}
+
+@keyframes floatY2 {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); } 
+  100% { transform: translateY(0px); }
+}
+
+@keyframes floatY {
+  0%   { transform: translateY(0px) scale(1.3); }
+  50%  { transform: translateY(-10px) scale(1.3); } 
+  100% { transform: translateY(0px) scale(1.3); }
+}
+/* --------- Scrollbar --------- */
+
+.content-scroll {
+  font-family: sans-serif;
+  width: 85%;
+  height: 65%;
+}
+.content-wrap {
+  overflow-y: auto;
+}
+.content-wrap::-webkit-scrollbar {
+  width: 22px;
+}
+.content-wrap::-webkit-scrollbar-track {
+  background: transparent
+}
+.content-wrap::-webkit-scrollbar-thumb {
+  background: 
+    url(./assets/scrollbar_top.png) top center no-repeat,
+    url(./assets/scrollbar_bottom.png) bottom center no-repeat,
+    url(./assets/scrollbar_mid.png) center repeat-y;
+ 
+  background-size: 
+    100% auto,
+    100% auto,
+    100% auto;
+
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+/* --------- Mila Place --------- */
+.mila_place {
+  position: absolute;
+
+  width: 96px;
+  left: 22%;
+  top: 40%;
+  z-index: 8;
+}
+.mila {
+  width: 100%;
+}
+@keyframes milaFall {
+  from { transform: translateY(0);}
+  to   { transform: translateY(var(--fall-distance));}
+}
+.mila_place.is-falling{
+  animation: milaFall 700ms ease-in forwards;
+}
+/* --------- under Stage --------- */
+.sidebar {
+  position: absolute;
+  width: min(1200px, 92vw);
+  height: min(800px, 90vh);
+  pointer-events: auto;
+
+  background-color: transparent;
+}
+.button_w1 {
+  background-image: url(assets/smile.png);
+  background-color: transparent;
+  position: absolute;
+  height: 50px;
+  width: 50px;
+  background-size: 100% 100%;
+  left: 20%; 
+  top: 15%;
+  border: none;
+  cursor: pointer;
+}
+.button_w1:hover {
+  top: 16%;
+}
+.button_w2 {
+  background-image: url(assets/happy.png);
+  background-color: transparent;
+  position: absolute;
+  height: 50px;
+  width: 50px;
+  background-size: 100% 100%;
+  left: 20%; 
+  top: 70%;
+  border: none;
+  cursor: pointer;
+}
+.button_w2:hover {
+  top: 71%;
+}
+.button_w3 {
+  background-image: url(assets/cat.png);
+  background-color: transparent;
+  position: absolute;
+  height: 50px;
+  width: 50px;
+  background-size: 100% 100%;
+  left: 77%; 
+  top: 40%;
+  border: none;
+  cursor: pointer;
+}
+.button_w3:hover {
+  top: 41%;
+}
